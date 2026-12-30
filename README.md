@@ -4,15 +4,23 @@
 
 **Backend WOD** is the interactive portfolio of [Joaquín Pina Socorro](https://www.linkedin.com/in/jpinas1998-software-engineer/), a development team lead and backend engineer specialized in Python.
 
-Instead of asking you to inspect another PDF full of progress bars claiming someone is “92% proficient in PostgreSQL”, this portfolio turns my professional history into a small pixel-art game set inside a CrossFit box. Each workout is a chapter of my career. Each station is a real project, technical challenge or regrettably character-building production experience.
+Instead of asking you to inspect another PDF full of progress bars claiming someone is “92% proficient in PostgreSQL”, this portfolio turns my professional history into a small pixel-art game set inside a CrossFit box. Each world is a chapter of my career, from Havana to today. Each stop is a real project, technical challenge or regrettably character-building production experience.
+
+**[Play it](https://portfolio-jpinas.vercel.app)** · **[Or just read the CV](https://portfolio-jpinas.vercel.app/cv)**
 
 No cover letter was harmed during development. Several weekends were.
 
 ## What is this, exactly?
 
-You control a tiny, disproportionately athletic version of me and move through five stages of my career: backend engineering, team leadership, cloud infrastructure, data platforms, product modernization, teaching and public-impact software.
+You control a tiny, disproportionately athletic version of me and run a two-minute circuit through six worlds and twenty stops: backend engineering, team leadership, cloud infrastructure, data platforms, product modernization, teaching and public-impact software.
 
-Walk close to a station and the game reveals what I worked on, what I shipped and the results behind it. To advance, you must complete the movement shown at the gate: double-unders, snatches, burpees or box jumps. This is still less exhausting than explaining microservices to a committee.
+Every stop has a movement of its own, and no two are the same: double-unders, snatches, handstand walks, a very small program, a team against a machine, or one legacy Monolith that takes a ball to the face until it becomes microservices. This is still less exhausting than explaining microservices to a committee. Somebody shows you how it is done, the clock waits until you start, and each repetition uncovers a few more words about the project while getting rid of one of the bugs that are coming for you. Finish it and you get the whole story: what I built, what came out of it and with which technologies.
+
+Those technologies are plates, and they end up on your bar. The clock does not count while you read. I am not a monster.
+
+The last stop is, though: a Monolith twice the size of the others, with four rounds that ask for everything you have learnt. Bring it down, take home a picture of your result and, next time, race against the ghost of your best time.
+
+In a hurry? **[The quick version](https://portfolio-jpinas.vercel.app/play/quick)** has four highlights, from Havana to today, and takes thirty seconds.
 
 The experience covers work such as:
 
@@ -24,17 +32,18 @@ The experience covers work such as:
 
 ## How to play
 
-- Use **←** and **→** to move.
-- Use **↑** or **Space** to jump.
-- Stand beside a gate and perform the movement it requests:
-  - **D** — double-unders
-  - **S** — snatch
-  - **B** — burpee
-  - **J** — box jump
-- On touch devices, use the on-screen controls and double-tap the striped gate.
-- Reach the end alive. Emotionally is optional.
+| | Keys |
+| --- | --- |
+| Move | **←** **→** or **A** **D** |
+| Jump | **Space**, **↑** or **W** |
+| Exercise | The keys on the screen: **E** or **Enter**, and the arrows |
+| Go on after reading | **→** |
+| Pause, with the map | **Esc** or **P** |
+| Mute | **M** |
 
-There is also a hidden reward after the final workout, because apparently finishing a portfolio was not enough scope for one project.
+On touch devices there are on-screen controls. Any workout can be skipped after a few seconds, as in any decent box: the way opens and the scoreboard remembers it. Reach the end alive. Emotionally is optional.
+
+There are hidden rewards, unlockable characters and a terminal, because apparently finishing a portfolio was not enough scope for one project.
 
 ## Why a game?
 
@@ -46,7 +55,19 @@ The CrossFit theme is not a random skin pasted over a résumé. It mirrors how I
 
 ## Behind the pixels
 
-The portfolio is built with **React, TypeScript and Vite**, with custom pixel-art components, keyboard and touch controls, procedural sound effects, responsive layouts, accessibility considerations and Vercel analytics.
+The portfolio is built with **React, TypeScript and Vite**. The game engine, the pixel art and the music are written from scratch: there is not a single sprite or audio file in the repository. The songs are played live by a small synthesizer, one for each place.
+
+The CV is plain HTML, works without JavaScript and prints on four pages. The whole thing, game and soundtrack included, weighs less than one photo of me doing burpees.
+
+```sh
+npm install
+npm run dev          # http://localhost:5173
+npm test
+npm run test:e2e     # needs: npx playwright install chromium
+npm run preview      # as in production, on http://localhost:4173
+```
+
+A new job or project is one file: see [Adding a chapter](docs/adding-a-chapter.md). How it all fits together is in [Architecture](docs/architecture.md).
 
 There is no backend. I build those for a living, so for once I allowed myself not to provision a database just to display my own name.
 
