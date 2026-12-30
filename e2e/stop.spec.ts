@@ -134,6 +134,8 @@ test('whoever cannot do a movement skips it after 8 s, with the keyboard too, an
 
 test('a screen reader hears what to do on arrival and the text once, when it is whole', async ({ page }) => {
   await play(page);
+  // Many of them say nothing of a place that is born with its text.
+  await expect(page.locator('p[aria-live]')).toHaveText('');
   await page.evaluate(() => {
     const heard: string[] = [];
     Object.assign(window, { heard });
@@ -150,4 +152,23 @@ test('a screen reader hears what to do on arrival and the text once, when it is 
   expect(heard[0]).toMatch(/^Python engine\. Double-unders: Two quick presses/);
   expect(heard[1]).toBe('My primary backend stack.');
   await expect(page.locator('p[aria-live]')).toHaveCount(1);
+});
+
+test.describe('a card that does not fit', () => {
+  test.use({ viewport: { width: 1280, height: 540 } });
+
+  test('is read with the arrows once its text has the focus, and the right one still goes on', async ({ page }) => {
+    await saveAllBut(page, (_, index, count) => index >= count - 2);
+    await play(page, '/play/etreew');
+    await arrive(page);
+    await train(page);
+    const text = page.locator('.card-body');
+    await text.focus();
+    expect(await text.evaluate((item) => item.scrollHeight - item.clientHeight)).toBeGreaterThan(20);
+    await page.keyboard.press('ArrowDown');
+    await expect.poll(() => text.evaluate((item) => item.scrollTop)).toBeGreaterThan(0);
+    await page.waitForTimeout(600);
+    await page.keyboard.press('ArrowRight', { delay: 60 });
+    await expect(text).toBeHidden();
+  });
 });

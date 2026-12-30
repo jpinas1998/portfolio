@@ -182,7 +182,7 @@ function Overlay({ game, lang, panel, covered, open, close }: OverlayProps) {
         ) : (
           <Sign state={state} chapter={chapter} stop={stop} />
         )}
-        {(!state.still || reading) && <Announcement stop={stop} state={state} whole={reading} />}
+        <Announcement stop={stop} state={state} whole={reading} />
         {state.canSkip && (
           <HudButton className="skip" onClick={() => game.skip()}>
             {tr(ui.skip)}

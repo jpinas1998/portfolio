@@ -26,12 +26,16 @@ export interface KeyLike {
   preventDefault(): void;
 }
 
+/** What moves a text up and down. */
+const SCROLLING = ['ArrowUp', 'ArrowDown', 'Space'];
+
 const tagOf = (target: unknown): string => (target as { tagName?: string } | null)?.tagName?.toLowerCase() ?? '';
 
 /** A focused control keeps the keys that operate it. */
 export function controlTakesKey(event: KeyLike): boolean {
   const tag = tagOf(event.target);
   if (tag === 'input' || tag === 'textarea' || tag === 'select') return true;
+  if (SCROLLING.includes(event.code) && (event.target as Partial<Element> | null)?.closest?.('[data-reading]')) return true;
   return (tag === 'button' || tag === 'a' || tag === 'summary') && (event.code === 'Enter' || event.code === 'Space');
 }
 
@@ -43,10 +47,11 @@ export class Input {
   private readonly pressed = new Set<Action>();
   private readonly released = new Set<Action>();
 
+  /** `source`: each key and each finger is one, and each one counts. */
   press(action: Action, source = 'touch'): void {
     if (!this.enabled) return;
     const sources = this.held.get(action) ?? new Set<string>();
-    if (!sources.size) this.pressed.add(action);
+    if (!sources.has(source)) this.pressed.add(action);
     sources.add(source);
     this.held.set(action, sources);
   }
@@ -86,6 +91,11 @@ export class Input {
     this.released.clear();
   }
 
+  /** A finger that leaves the screen, wherever it is. */
+  releaseSource(source: string): void {
+    for (const action of ACTIONS) this.release(action, source);
+  }
+
   releaseAll(): void {
     this.held.clear();
     this.endStep();
@@ -99,6 +109,8 @@ export class Input {
   }
 
   keyUp(event: KeyLike): void {
+    // macOS says nothing of the keys that are let go while Cmd is down.
+    if (event.code.startsWith('Meta')) this.releaseAll();
     const action = KEYS[event.code];
     if (action) this.release(action, event.code);
   }

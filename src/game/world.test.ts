@@ -270,7 +270,9 @@ describe('reading (CA-18)', () => {
   it('goes on with the button of the card too', () => {
     const { world, step } = finish();
     world.goOn();
-    step(STEP);
+    step(0.3);
+    expect(world.phase).toBe('read');
+    step(0.3);
     expect(world.phase).toBe('leave');
   });
 

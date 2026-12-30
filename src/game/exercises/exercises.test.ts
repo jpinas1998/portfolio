@@ -101,6 +101,26 @@ describe('mistakes', () => {
     expect(outcomes).toContain('miss');
   });
 
+  it.each(['farmer-walk', 'handstand'] as const)('gives nothing in %s to whoever touches a key and lets it go', (id) => {
+    for (const first of ['act', 'left', 'right'] as const) {
+      const exercise = exerciseOf(id).create(seededRandom(`${id}/${first}`));
+      play(exercise, 20, (_, time) => (time < 0.1 ? [first] : []));
+      expect(exercise.done).toBeLessThan(2);
+    }
+  });
+
+  it.each(['squat', 'snatch', 'deadlift', 'wall-ball'] as const)('neither gives nor blames in %s for a key that a pause took away', (id) => {
+    const exercise = create(id);
+    const [key] = exerciseOf(id).keys;
+    for (const seconds of [0.3, 0.45, 0.55, 0.65]) {
+      play(exercise, seconds, () => [key]);
+      const input = new Input();
+      const outcomes = Array.from({ length: 60 }, () => exercise.update(STEP, input));
+      expect(outcomes.filter(Boolean)).toEqual([]);
+    }
+    expect(exercise.done).toBe(0);
+  });
+
   it('hides what has to be remembered with the first arrow, and shows it again after a mistake', () => {
     const exercise = create('class');
     const cue = () => (exercise.cue.kind === 'moves' ? exercise.cue : null);

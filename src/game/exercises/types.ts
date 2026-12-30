@@ -20,7 +20,7 @@ export type Cue =
 /** `step` is progress inside a repetition: it sounds, but it does not count. */
 export type Outcome = 'rep' | 'miss' | 'step' | null;
 
-export type ExerciseControls = Pick<Input, 'wasPressed' | 'isDown'>;
+export type ExerciseControls = Pick<Input, 'wasPressed' | 'wasReleased' | 'isDown'>;
 
 export interface Exercise {
   readonly total: number;

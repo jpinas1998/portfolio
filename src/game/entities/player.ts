@@ -18,7 +18,7 @@ export const MOVE = {
 } as const;
 
 export type PlayerEvent = 'jump' | 'land' | 'bump';
-export type Controls = Pick<Input, 'isDown' | 'wasPressed' | 'direction'>;
+export type Controls = Pick<Input, 'isDown' | 'wasPressed' | 'wasReleased' | 'direction'>;
 
 export interface Player extends Body {
   facing: -1 | 1;

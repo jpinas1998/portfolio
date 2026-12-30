@@ -45,14 +45,17 @@ export function Sign({ state, chapter, stop: { station } }: SignProps) {
   );
 }
 
-/** For a screen reader: what to do on the way, and the text once, when it is whole. */
-export function Announcement({ stop: { station, exercise }, state: { phase, round }, whole }: { stop: Stop; state: GameState; whole: boolean }) {
+/**
+ * For a screen reader: what to do on the way, and the text once, when it is whole. It is there from the start, empty,
+ * because many of them do not read what was born with its text.
+ */
+export function Announcement({ stop: { station, exercise }, state: { phase, round, still }, whole }: { stop: Stop; state: GameState; whole: boolean }) {
   const tr = useCopy();
   const rounds = phase === 'train' ? roundsOf(exercise).length : 1;
   const { name, hint } = rounds > 1 ? roundAt(exercise, round) : exerciseOf(exercise);
   return (
-    <p className="visually-hidden" aria-live="polite">
-      {whole ? (
+    <p className="visually-hidden" aria-live="polite" aria-atomic="true">
+      {still && !whole ? null : whole ? (
         tr(station.summary)
       ) : (
         <>

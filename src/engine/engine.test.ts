@@ -46,6 +46,34 @@ describe('input', () => {
     expect(input.direction).toBe(1);
   });
 
+  it('leaves what moves a text to the text, once it is focused, but not the way on', () => {
+    const input = new Input();
+    const target = { tagName: 'DIV', closest: (selector: string) => (selector === '[data-reading]' ? {} : null) };
+    const events = ['ArrowDown', 'ArrowUp', 'Space', 'ArrowRight'].map((code) => key(code, { target }));
+    for (const event of events) input.keyDown(event);
+    expect(events.map(({ preventDefault }) => vi.mocked(preventDefault).mock.calls.length)).toEqual([0, 0, 0, 1]);
+    expect([input.isDown('down'), input.isDown('jump'), input.direction]).toEqual([false, false, 1]);
+  });
+
+  it('counts each finger on the same button, and holds it until the last one leaves', () => {
+    const input = new Input();
+    input.press('act', 'touch1');
+    input.endStep();
+    input.press('act', 'touch2');
+    expect(input.wasPressed('act')).toBe(true);
+    input.release('act', 'touch1');
+    expect([input.isDown('act'), input.wasReleased('act')]).toEqual([true, false]);
+    input.release('act', 'touch2');
+    expect([input.isDown('act'), input.wasReleased('act')]).toEqual([false, true]);
+  });
+
+  it('lets everything go with Cmd, because macOS never says what was let go under it', () => {
+    const input = new Input();
+    input.keyDown(key('ArrowRight'));
+    input.keyUp(key('MetaLeft'));
+    expect(input.direction).toBe(0);
+  });
+
   it('gives the game nothing while a panel or a text field has the keys', () => {
     const input = new Input();
     input.keyDown(key('KeyD', { target: { tagName: 'INPUT' } }));

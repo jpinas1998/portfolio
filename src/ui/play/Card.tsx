@@ -32,7 +32,7 @@ export function Card({ state: { phase, results, stop: at, gap }, chapter, stop, 
         {gap !== null && <Gap seconds={gap} />}
       </p>
       {/* On a phone it can be moved, also with the keys. */}
-      <div className="card-body" tabIndex={0} role="group" aria-label={tr(ui.theWork)}>
+      <div className="card-body" data-reading tabIndex={0} role="group" aria-label={tr(ui.theWork)}>
         <h2>{tr(name)}</h2>
         <ul className="card-facts">
           {facts.map((fact) => (

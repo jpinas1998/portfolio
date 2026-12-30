@@ -101,8 +101,8 @@ function drawThrow({ brush, spot, x, moment, figure }: Gear): void {
 function drawTarget({ brush, spot, moment, done, time }: Gear): void {
   const x = spot.x + 66;
   // The last ball has to get there before it falls apart.
-  const landed = moment === 0 || moment > 0.78;
-  const hits = landed ? done : done - 1;
+  const flying = moment > 0.5 && moment <= 0.78;
+  const hits = flying ? done - 1 : done;
   if (hits < 3) {
     brush.shadow(x, 26);
     brush.draw(`monolith/${hits}`, () => drawMonolith(hits), x + (moment > 0.76 && moment < 0.9 ? 2 : 0), 0);

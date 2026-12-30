@@ -21,7 +21,7 @@ const AT_ONCE: readonly Control[] = ['turns', 'series', 'mash', 'choose'];
 const ALL: readonly Action[] = [...MAIN, 'left', 'right'];
 /** Any key at all. */
 export const anyPressed = (controls: Controls): boolean => ALL.some((action) => controls.wasPressed(action));
-const HANDS_OFF: ExerciseControls = { wasPressed: () => false, isDown: () => false };
+const HANDS_OFF: ExerciseControls = { wasPressed: () => false, wasReleased: () => false, isDown: () => false };
 
 /** `alone`: it starts at once, for the home page. `learns`: first it is shown; `knows`: it only waits for the player. */
 export type Trainee = 'alone' | 'learns' | 'knows';
@@ -127,6 +127,7 @@ export class Training {
       [key, ...(MAIN.includes(key) ? spare : [])].some((action) => !this.stale.has(action) && ask(action));
     return {
       isDown: any((action) => controls.isDown(action)),
+      wasReleased: any((action) => controls.wasReleased(action)),
       wasPressed: any((action) => this.age >= GRACE && controls.wasPressed(action)),
     };
   }

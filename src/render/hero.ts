@@ -56,7 +56,9 @@ export class HeroPainter {
     if (player.stunned > 0) return ['hurt', 0];
     if (this.airborne) return [player.vy < 40 ? 'jump' : 'fall', 0];
     if (Math.abs(player.vx) > 14) return ['run', frameAt('run', this.stride / STRIDE)];
-    if (time - this.landedAt < LANDING) return ['land', 0];
+    // Each world has its own clock: what happened in the last one is ahead of this one.
+    const since = time - this.landedAt;
+    if (since >= 0 && since < LANDING) return ['land', 0];
     return ['idle', this.calm ? 0 : loopFrame('idle', time)];
   }
 

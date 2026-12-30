@@ -254,7 +254,7 @@ describe('the way around the circuit', () => {
     const finish = () => {
       const { world } = course;
       world.player.x = world.spot.x;
-      const idle = { isDown: () => false, wasPressed: () => false, direction: 0 as const };
+      const idle = { isDown: () => false, wasPressed: () => false, wasReleased: () => false, direction: 0 as const };
       for (let time = 0; !world.canSkip && time < 12; time += 0.05) course.step(0.05, idle);
       world.skip();
       world.goOn();

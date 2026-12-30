@@ -298,7 +298,7 @@ export class World {
   private rest(dt: number, controls: Controls): void {
     this.rested += dt;
     if (exerciseOf(this.spot.stop.exercise).aloft) this.player.y = Math.min(0, this.player.y + 120 * dt);
-    if (!this.asked && (this.rested < GLANCE || !controls.wasPressed('right'))) return;
+    if (this.rested < GLANCE || (!this.asked && !controls.wasPressed('right'))) return;
     this.asked = false;
     // After the last one there is nowhere to run: only the result is left to see.
     if (!this.exit) return this.emitter({ type: 'result', ...this.place });

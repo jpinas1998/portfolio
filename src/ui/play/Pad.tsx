@@ -1,4 +1,4 @@
-import type { PointerEvent } from 'react';
+import { useEffect, type PointerEvent } from 'react';
 import type { Action, Input } from '../../engine/input';
 import type { Stop } from '../../game/circuit';
 import { roundAt } from '../../game/exercises/rounds';
@@ -16,6 +16,7 @@ const BUTTONS: Record<Action, readonly [Copy, IconName]> = {
   act: [ui.act, 'act'],
   jump: [ui.jump, 'up'],
 };
+const finger = ({ pointerId }: { pointerId: number }) => `touch${pointerId}`;
 const RUNNING: readonly Action[] = ['right', 'jump'];
 const GOING_ON: readonly Action[] = ['right'];
 
@@ -30,9 +31,17 @@ export function Pad({ input, stop, state: { phase, round } }: PadProps) {
   const tr = useCopy();
   const { keys } = roundAt(stop.exercise, round);
   const lit = phase === 'train' ? keys : phase === 'run' ? RUNNING : GOING_ON;
+  // Its button may be gone by the time the finger leaves: from one round to the next they change.
+  useEffect(() => {
+    const leave = (event: globalThis.PointerEvent) => input.releaseSource(finger(event));
+    const types = ['pointerup', 'pointercancel'] as const;
+    for (const type of types) window.addEventListener(type, leave);
+    return () => {
+      for (const type of types) window.removeEventListener(type, leave);
+    };
+  }, [input]);
   const button = (action: Action) => {
     const [label, icon] = BUTTONS[action];
-    const release = () => input.release(action);
     return (
       <button
         key={action}
@@ -46,12 +55,10 @@ export function Pad({ input, stop, state: { phase, round } }: PadProps) {
           event.preventDefault();
           // The browser would keep sending events here even after sliding to the next button.
           event.currentTarget.releasePointerCapture(event.pointerId);
-          input.press(action);
+          input.press(action, finger(event));
         }}
-        onPointerEnter={(event) => event.buttons > 0 && input.press(action)}
-        onPointerUp={release}
-        onPointerLeave={release}
-        onPointerCancel={release}
+        onPointerEnter={(event) => event.buttons > 0 && input.press(action, finger(event))}
+        onPointerLeave={(event) => input.release(action, finger(event))}
         onContextMenu={(event) => event.preventDefault()}
       >
         <Icon name={icon} />
