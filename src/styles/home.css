@@ -1,0 +1,175 @@
+.home {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: 100dvh;
+  overflow: hidden;
+  padding: 2rem clamp(1.5rem, 6vw, 6rem);
+}
+
+.home-scene,
+.home-scene > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.home-scene img {
+  object-fit: cover;
+  object-position: 72% 100%;
+  image-rendering: pixelated;
+}
+
+.home-scene canvas {
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+.home-scene canvas[data-live='true'] {
+  opacity: 1;
+}
+
+.home-board {
+  position: relative;
+  display: grid;
+  gap: 1rem;
+  width: min(30rem, 100%);
+  padding: 2rem;
+}
+
+.home-board h1 {
+  font-size: clamp(2rem, 4.2vw, 3.1rem);
+  line-height: 1;
+}
+
+.home-title {
+  color: var(--ink-soft);
+  font-size: 1.2rem;
+  line-height: 1.3;
+}
+
+.home-title span {
+  display: block;
+  font-size: 1.0625rem;
+}
+
+.home-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+}
+
+.home-links > * {
+  display: inline-flex;
+  align-items: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+}
+
+/* Upright, as in a portable console: the scene on top and the board below. */
+@media (max-width: 759px), (orientation: portrait) {
+  .home {
+    grid-template-rows: minmax(9rem, 1fr) auto;
+    padding: 0;
+  }
+
+  .home-scene {
+    position: relative;
+    height: 100%;
+  }
+
+  .home-scene img {
+    object-position: 72% 90%;
+  }
+
+  .home-board {
+    --frame: 0px;
+    width: 100%;
+    gap: 0.6rem;
+    padding: 1rem 1.25rem max(0.5rem, env(safe-area-inset-bottom));
+    border-top: 6px solid var(--steel);
+  }
+
+  .home-board h1 {
+    font-size: clamp(1.6rem, 7.6vw, 2.6rem);
+  }
+
+  .home-title {
+    font-size: 1.0625rem;
+  }
+
+  .home-board .actions .button {
+    flex: 1 1 7rem;
+    padding-inline: 0.5rem;
+  }
+
+  .home-board .actions .button-main {
+    flex-basis: 100%;
+  }
+
+  .home-links {
+    gap: 0 0.85rem;
+  }
+}
+
+@media (max-height: 620px) and (max-width: 759px) {
+  .home-pitch {
+    display: none;
+  }
+}
+
+/* A phone lying down: everything fits without scrolling. */
+@media (orientation: landscape) and (max-height: 520px) {
+  .home {
+    display: block;
+    padding: 0.75rem 1rem;
+  }
+
+  .home-scene {
+    position: absolute;
+  }
+
+  .home-board {
+    --frame: 4px;
+    width: min(25rem, 58vw);
+    gap: 0.5rem;
+    margin: 0.25rem;
+    padding: 0.9rem 1.1rem 0.25rem;
+  }
+
+  .home-board h1 {
+    font-size: 1.7rem;
+  }
+
+  .home-title {
+    font-size: 1rem;
+  }
+
+  .home-pitch {
+    font-size: 0.95rem;
+    line-height: 1.35;
+  }
+
+  .home-board .actions {
+    gap: 0.5rem;
+  }
+
+  .home-links {
+    gap: 0 0.85rem;
+  }
+}
+
+@media (orientation: landscape) and (max-width: 700px) {
+  .home-links {
+    gap: 0 0.6rem;
+  }
+
+  .home-board {
+    width: 66vw;
+  }
+
+  .home-board h1 {
+    font-size: 1.6rem;
+  }
+}

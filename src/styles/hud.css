@@ -1,0 +1,297 @@
+.hud {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.4rem 0.75rem;
+  padding: 0.6rem var(--edge-right) 0.4rem var(--edge-left);
+  font-family: var(--display);
+  pointer-events: none;
+}
+
+.hud > * {
+  pointer-events: auto;
+}
+
+/* What is left of the race, always in sight. */
+.hud-progress {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.3rem 0.6rem;
+  background: var(--rubber);
+  font-size: 1rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.hud-progress p strong {
+  color: var(--amber);
+  font-size: 1.2rem;
+}
+
+.progress {
+  flex: 1;
+  display: flex;
+  gap: 0.7rem;
+}
+
+.progress span {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  height: 1rem;
+}
+
+.progress small {
+  display: none;
+}
+
+/* Still to do: a hollow slot. Done: full. Skipped: half full. Now: taller, and blinking. */
+.progress i {
+  flex: 1;
+  height: 0.6rem;
+  box-shadow: inset 0 0 0 2px #56706a;
+}
+
+.progress i[data-state='done'] {
+  background: #3fb97c;
+  box-shadow: none;
+}
+
+.progress i[data-state='scaled'] {
+  background: linear-gradient(transparent 50%, var(--steel) 50%);
+  box-shadow: inset 0 0 0 2px var(--steel);
+}
+
+.progress i[data-state='current'] {
+  height: 1rem;
+  background: var(--amber);
+  box-shadow: none;
+  animation: now 0.9s steps(2, jump-none) infinite alternate;
+}
+
+@keyframes now {
+  to {
+    background: #ffe3a1;
+  }
+}
+
+.hud-chapter,
+.hud-weight,
+.hud-clock {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding: 0 0.8rem;
+  background: var(--rubber);
+  font-size: 1.125rem;
+  white-space: nowrap;
+}
+
+/* Where all this happened: it stays for the whole chapter. */
+.hud-chapter {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0 0.75rem;
+  align-items: baseline;
+  justify-self: start;
+  max-width: 100%;
+  padding-block: 0.25rem;
+  line-height: 1.25;
+}
+
+.hud-chapter strong {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.hud-chapter span {
+  color: #c3d5ce;
+  font: 400 0.9375rem/1.25 var(--text);
+}
+
+.hud-chapter :nth-child(2) {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  white-space: normal;
+}
+
+.hud-clock {
+  justify-content: center;
+  gap: 0.35rem;
+  min-width: 5.5rem;
+  color: var(--led);
+  background: #1a0b0a;
+  box-shadow: inset 0 0 0 3px #3a1512;
+  font-size: 1.6rem;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 12px rgb(255 75 62 / 55%);
+}
+
+.hud-clock small {
+  color: #e9a9a3;
+  font-size: 1rem;
+  text-shadow: none;
+}
+
+.hud-clock[data-late='true'] {
+  color: var(--amber);
+}
+
+.hud-weight {
+  grid-row: 2;
+  grid-column: 3;
+  justify-self: start;
+}
+
+.hud-weight i {
+  width: 1.9rem;
+  height: 1.1rem;
+  --inner: 0;
+  --outer: 0;
+  background:
+    linear-gradient(#e5484d, #e5484d) 4px 0 / calc(var(--inner) * 4px) 100% no-repeat,
+    linear-gradient(#e5484d, #e5484d) calc(100% - 4px) 0 / calc(var(--inner) * 4px) 100% no-repeat,
+    linear-gradient(#3d7be0, #3d7be0) 0 50% / calc(var(--outer) * 3px) 60% no-repeat,
+    linear-gradient(#3d7be0, #3d7be0) 100% 50% / calc(var(--outer) * 3px) 60% no-repeat,
+    linear-gradient(var(--steel), var(--steel)) center / 100% 3px no-repeat;
+}
+
+/* Empty, with some plates and with plenty. */
+.hud-weight i:not([data-load='0']) {
+  --inner: 1;
+}
+
+.hud-weight i[data-load='2'] {
+  --outer: 1;
+}
+
+.hud-buttons {
+  grid-row: 2;
+  grid-column: 3;
+  justify-self: end;
+  display: flex;
+  gap: 0.4rem;
+}
+
+.hud-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.25rem 0.75rem;
+  border: 0;
+  color: var(--slate);
+  background: var(--rubber);
+  font: 500 1.0625rem/1.1 var(--display);
+}
+
+.hud-button:hover:not(:disabled) {
+  background: var(--rubber-light);
+}
+
+.play .hud-button:focus-visible {
+  outline-color: var(--amber);
+  box-shadow: 0 0 0 3px var(--rubber);
+}
+
+.toasts {
+  position: absolute;
+  bottom: calc(var(--floor) / 2);
+  left: calc(var(--edge-left) + 1.2rem);
+  display: flex;
+  flex-wrap: wrap-reverse;
+  gap: 0.5rem;
+  max-width: 34rem;
+  translate: 0 50%;
+  pointer-events: none;
+}
+
+.toasts li {
+  display: grid;
+  padding: 0.5rem 1rem;
+  color: var(--slate);
+  background: var(--rubber);
+  box-shadow: inset 5px 0 var(--amber);
+  animation: arrive 0.25s steps(5);
+}
+
+.toasts strong {
+  color: var(--amber);
+  font: 600 1.15rem/1.2 var(--display);
+}
+
+@keyframes arrive {
+  from {
+    transform: translateY(4rem);
+    opacity: 0;
+  }
+}
+
+/* The road, with its years. */
+@media (min-width: 1000px) and (min-height: 521px) {
+  .progress span {
+    position: relative;
+  }
+
+  .progress small {
+    display: block;
+    color: #c3d5ce;
+    font-size: 0.9375rem;
+  }
+}
+
+/* A small screen has no place to spare: an achievement covers the name of the chapter for a moment. */
+@media (orientation: portrait), (max-height: 520px) {
+  .toasts {
+    top: 3.1rem;
+    bottom: auto;
+    left: var(--edge-left);
+    display: grid;
+    translate: none;
+  }
+
+  .toasts li {
+    grid-area: 1 / 1;
+    padding: 0.15rem 0.8rem;
+  }
+
+  .toasts strong {
+    font-size: 1.05rem;
+  }
+
+  .toasts span {
+    display: none;
+  }
+}
+
+@media (orientation: portrait) {
+  .toasts {
+    top: calc(var(--scene) + 6px + 0.4rem);
+    max-width: calc(100% - 10.5rem);
+  }
+
+  .toasts li {
+    align-content: center;
+    min-height: 2.75rem;
+  }
+
+  /* The card of the project gets there: on the place of the hand that has nothing to do. */
+  .play:has(.card) .toasts {
+    top: auto;
+    right: 0.75rem;
+    bottom: calc(max(0.75rem, env(safe-area-inset-bottom)) + var(--key) / 2);
+    left: auto;
+    max-width: 42%;
+    translate: 0 50%;
+  }
+}

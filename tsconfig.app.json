@@ -13,6 +13,8 @@
     "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": true,
     "moduleDetection": "force",
+    /* Fields without a value take no code: it is a quarter of a kilobyte less. */
+    "useDefineForClassFields": false,
     "noEmit": true,
     "jsx": "react-jsx",
 

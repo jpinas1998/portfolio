@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Images</title>
+    <style>
+      body {
+        margin: 0;
+        overflow: hidden;
+      }
+
+      canvas {
+        position: absolute;
+        inset: 0;
+        width: 100vw;
+        height: 100vh;
+      }
+
+      .board {
+        position: absolute;
+        top: 110px;
+        left: 70px;
+        width: 580px;
+        padding: 40px 44px;
+        --frame: 9px;
+      }
+
+      h1 {
+        font-size: 74px;
+        line-height: 0.95;
+      }
+
+      p {
+        margin-top: 22px;
+        font-size: 29px;
+        line-height: 1.25;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas></canvas>
+    <script type="module" src="./images-page.ts"></script>
+  </body>
+</html>

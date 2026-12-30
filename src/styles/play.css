@@ -1,0 +1,240 @@
+/* The scene fills the window. Upright, it takes the top and the controls get the rest, as in a portable console. */
+.play {
+  --floor: 24%;
+  --key: 3.75rem;
+  --edge-left: max(0.75rem, env(safe-area-inset-left));
+  --edge-right: max(0.75rem, env(safe-area-inset-right));
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  color: var(--slate);
+  background: var(--rubber);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.play-scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Fingers instead of keys: the controls go to the lower corners, on the floor. */
+@media (pointer: coarse) and (orientation: landscape) {
+  .pad {
+    position: absolute;
+    right: var(--edge-right);
+    bottom: max(0.6rem, env(safe-area-inset-bottom));
+    left: var(--edge-left);
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+
+  .pad-side {
+    pointer-events: auto;
+  }
+}
+
+/* Low screens: a single row of figures. */
+@media (max-height: 520px) and (orientation: landscape) {
+  .hud {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 0.25rem 0.5rem;
+    padding-top: 0.4rem;
+  }
+
+  .hud-progress {
+    grid-column: 1;
+    align-self: stretch;
+  }
+
+  .hud-clock {
+    grid-column: 2;
+  }
+
+  .hud-chapter {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    min-height: 0;
+    padding: 0.1rem 0.6rem 0.15rem;
+    line-height: 1.2;
+  }
+
+  .hud-chapter strong {
+    font-size: 1.05rem;
+  }
+
+  .hud-chapter span {
+    font-size: 0.875rem;
+  }
+
+  .hud-buttons {
+    grid-row: 1;
+  }
+
+  .hud-weight {
+    display: none;
+  }
+}
+
+/* The smallest phones, lying down: the title and the text share their lines. */
+@media (max-width: 700px) and (orientation: landscape) {
+  .play {
+    --key: 3rem;
+  }
+
+  .hud-clock {
+    min-width: 4rem;
+    padding: 0 0.5rem;
+    font-size: 1.25rem;
+  }
+
+  .hud-clock small {
+    display: none;
+  }
+
+  /* On a single line, whatever its length: the job is the first thing to be shortened. */
+  .hud-chapter {
+    flex-wrap: nowrap;
+    white-space: nowrap;
+  }
+
+  .hud-chapter :nth-child(2) {
+    order: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+/* Upright, the scene goes on top; everything there is to read, and the controls, underneath. */
+@media (orientation: portrait) {
+  .play {
+    --key: min(4.25rem, 21vw);
+    --scene: min(calc(100dvh - 18.5rem), 128vw, var(--scene-max, 128vw));
+  }
+
+  .play:not([hidden]) {
+    display: grid;
+    grid-template-rows: var(--scene) minmax(0, 1fr);
+  }
+
+  .play-scene {
+    position: static;
+    min-height: 0;
+  }
+
+  .play-ui {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    padding: 0.4rem 0.75rem max(0.75rem, env(safe-area-inset-bottom));
+    border-top: 6px solid #0b1412;
+  }
+
+  /* Its parts spread over the scene and under it. */
+  .hud {
+    display: contents;
+  }
+
+  .hud-progress,
+  .hud-clock,
+  .hud-weight {
+    position: absolute;
+    top: 2.15rem;
+  }
+
+  .hud-progress {
+    top: 0.35rem;
+    right: 0.35rem;
+    left: 0.35rem;
+    padding: 0.1rem 0.5rem;
+    font-size: 0.9375rem;
+  }
+
+  .progress {
+    gap: 0.45rem;
+  }
+
+  .hud-clock,
+  .hud-weight {
+    min-height: 1.9rem;
+    padding: 0 0.5rem;
+    font-size: 1rem;
+  }
+
+  .hud-clock {
+    left: 0.35rem;
+    min-width: 0;
+    font-size: 1.2rem;
+  }
+
+  .hud-clock small {
+    font-size: 0.875rem;
+  }
+
+  .hud-weight {
+    right: 0.35rem;
+    grid-area: auto;
+  }
+
+  .hud-chapter {
+    display: flex;
+    flex-wrap: wrap;
+    grid-area: 1 / 1;
+    align-self: center;
+    max-width: calc(100% - 9rem);
+    min-height: 0;
+    padding: 0;
+    line-height: 1.2;
+    background: none;
+  }
+
+  .hud-chapter strong {
+    font-size: 1.05rem;
+  }
+
+  .hud-chapter span {
+    font-size: 0.875rem;
+    line-height: 1.2;
+  }
+
+  .hud-chapter :nth-child(2) {
+    order: 1;
+  }
+
+  .hud-buttons {
+    grid-area: 1 / 1;
+    align-self: start;
+    justify-self: end;
+    gap: 0.35rem;
+  }
+
+  .hud-buttons .hud-button {
+    padding: 0.25rem 0.5rem;
+    background: var(--rubber-light);
+  }
+
+  .pad {
+    grid-row: 3;
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+  }
+}
+
+@media (orientation: portrait) and (max-width: 340px) {
+  .hud-chapter span {
+    font-size: 0.83rem;
+  }
+
+  .hud-chapter :nth-child(2) {
+    display: none;
+  }
+}

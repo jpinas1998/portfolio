@@ -1,0 +1,399 @@
+/* What is won at this stop, on the right half of the screen, from the moment the run to it starts. */
+.sign {
+  position: absolute;
+  top: 6.6rem;
+  right: calc(var(--edge-right) + 1.2rem);
+  width: min(36rem, 42vw);
+  padding: 1rem 1.4rem 1.1rem;
+  color: var(--ink);
+  background: var(--slate);
+  box-shadow:
+    0 -6px var(--steel),
+    0 6px var(--steel-dark),
+    -6px 0 var(--steel),
+    6px 0 var(--steel);
+  pointer-events: none;
+  animation: sign-in 0.35s ease-out;
+}
+
+@keyframes sign-in {
+  from {
+    opacity: 0;
+    transform: translateX(3rem);
+  }
+}
+
+.sign-where {
+  color: var(--ink-soft);
+  font-size: 1.125rem;
+  line-height: 1.3;
+}
+
+.sign h2 {
+  margin-bottom: 0.4rem;
+  font-size: clamp(1.8rem, 2.9vw, 2.5rem);
+  line-height: 1.05;
+}
+
+.sign-text {
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
+  line-height: 1.32;
+}
+
+/* The words still to come: a bar as long as each of them, so that nothing moves when they appear. */
+.sign [data-hidden='true'] {
+  color: transparent;
+  background: linear-gradient(#b9c7c1, #b9c7c1) 0 55% / calc(100% - 0.35em) 0.6em no-repeat;
+}
+
+.sign [data-hidden='false'] {
+  animation: uncover 0.4s;
+}
+
+@keyframes uncover {
+  from {
+    background: var(--amber);
+  }
+}
+
+/* How to get to the rest of it. */
+.sign-left {
+  margin-top: 0.5rem;
+  color: #7a4d00;
+  font-size: 1.125rem;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.skip {
+  position: absolute;
+  right: calc(var(--edge-right) + 1.2rem);
+  bottom: calc(var(--floor) / 2);
+  translate: 0 50%;
+}
+
+.skip.hud-button {
+  padding-inline: 1.2rem;
+  font-size: 1.2rem;
+}
+
+/* What to do: over whoever does it, as big as what is won, and with the gauge right under it. */
+.order {
+  position: absolute;
+  top: 6.4rem;
+  left: calc(var(--edge-left) + 1.2rem);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: 0 0.7rem;
+  max-width: calc(100% - min(36rem, 42vw) - 5.5rem);
+  padding: 0.3rem 1.1rem 0.5rem;
+  color: var(--ink);
+  background: var(--amber);
+  font-size: 1.4rem;
+  line-height: 1.35;
+  pointer-events: none;
+  animation: order-in 0.3s ease-out;
+}
+
+@keyframes order-in {
+  from {
+    opacity: 0;
+    transform: translateY(-1.5rem);
+  }
+}
+
+.order strong {
+  font: 600 2rem/1.15 var(--display);
+}
+
+.order small {
+  font-size: 1.125rem;
+  font-weight: 650;
+}
+
+.order > span {
+  grid-column: 1 / -1;
+}
+
+.order[data-finished='true'] {
+  color: #fff;
+  background: #17704a;
+}
+
+.order kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.6em;
+  padding: 0 0.35em;
+  color: var(--slate);
+  background: var(--rubber);
+  box-shadow: none;
+  font: 800 0.9em/1.4 var(--text);
+}
+
+.order kbd .icon {
+  display: none;
+  width: 1em;
+  height: 1.4em;
+}
+
+@media (pointer: coarse) {
+  .order kbd span {
+    display: none;
+  }
+
+  .order kbd .icon {
+    display: block;
+  }
+}
+
+/* In a low window the gauge is near the scoreboard: in one line or, if not even that fits, on the floor. */
+@media (min-height: 521px) and (orientation: landscape) {
+  .play:not([data-room='ample']) .order {
+    display: flex;
+    padding: 0.05rem 0.9rem 0.15rem;
+    font-size: 1.2rem;
+  }
+
+  .play:not([data-room='ample']) .order strong {
+    font-size: 1.35rem;
+  }
+
+  .play[data-room='none'] .order {
+    top: auto;
+    bottom: calc(var(--floor) / 2);
+    translate: 0 50%;
+  }
+
+  .play[data-room='none'] .toasts {
+    display: none;
+  }
+}
+
+/* Fingers instead of keys: between both hands, on the floor. */
+@media (pointer: coarse) and (orientation: landscape), (max-height: 520px) and (orientation: landscape) {
+  .order {
+    top: auto;
+    right: calc(var(--edge-right) + 2 * var(--key) + 1.3rem);
+    bottom: calc(max(0.6rem, env(safe-area-inset-bottom)) + var(--key) / 2);
+    left: calc(var(--edge-left) + 2 * var(--key) + 1.3rem);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: none;
+    padding: 0.1rem 0.7rem 0.2rem;
+    font-size: 1.15rem;
+    line-height: 1.3;
+    text-align: center;
+    translate: 0 50%;
+  }
+
+  .order strong {
+    font-size: 1.3rem;
+  }
+
+  .order [data-round='false'] {
+    display: none;
+  }
+
+  .skip {
+    right: auto;
+    bottom: calc(max(0.6rem, env(safe-area-inset-bottom)) + var(--key) + 0.5rem);
+    left: var(--edge-left);
+    translate: none;
+  }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .sign {
+    top: 5.3rem;
+    right: var(--edge-right);
+    width: 44vw;
+    padding: 0.4rem 0.9rem 0.5rem;
+    box-shadow:
+      0 -4px var(--steel),
+      0 4px var(--steel-dark),
+      -4px 0 var(--steel),
+      4px 0 var(--steel);
+  }
+
+  .sign-where,
+  .sign-left {
+    font-size: 0.9375rem;
+  }
+
+  .sign-left {
+    margin-top: 0.15rem;
+  }
+
+  .sign h2 {
+    margin-bottom: 0.15rem;
+    font-size: 1.45rem;
+  }
+
+  .sign-text {
+    font-size: 1.15rem;
+    line-height: 1.28;
+  }
+}
+
+/* The smallest ones. */
+@media (max-width: 700px) and (orientation: landscape), (orientation: portrait) and (max-width: 340px) {
+  .sign-where {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* The squares over the gauge say the same. */
+  .sign-left {
+    display: none;
+  }
+}
+
+@media (max-width: 700px) and (orientation: landscape) {
+  .sign {
+    top: 5.2rem;
+    padding: 0.2rem 0.7rem 0.35rem;
+  }
+
+  .sign h2 {
+    font-size: 1.2rem;
+  }
+
+  .sign-text {
+    font-size: 1rem;
+    line-height: 1.22;
+  }
+
+  .order {
+    gap: 0 0.5rem;
+    padding: 0.05rem 0.4rem 0.15rem;
+    font-size: 0.9375rem;
+    line-height: 1.2;
+  }
+
+  .order strong {
+    font-size: 1.05rem;
+  }
+}
+
+/* Upright, what is won goes under the scene, and what to do at the top of it. */
+@media (orientation: portrait) {
+  .sign {
+    position: relative;
+    top: auto;
+    right: auto;
+    grid-row: 2;
+    align-self: start;
+    margin: 0.4rem 6px 0;
+    width: auto;
+    padding: 0.5rem 0.9rem 0.6rem;
+  }
+
+  .sign h2 {
+    margin-bottom: 0.25rem;
+    font-size: clamp(1.4rem, 7vw, 1.9rem);
+  }
+
+  .sign-where,
+  .sign-left {
+    font-size: 1rem;
+  }
+
+  .sign-left {
+    margin-top: 0.2rem;
+  }
+
+  .sign-where {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* It is already written over the sign. */
+  .sign-where[data-chapter='true'] {
+    display: none;
+  }
+
+  .sign-text {
+    font-size: clamp(1.1rem, 5.4vw, 1.45rem);
+    line-height: 1.28;
+  }
+
+  .skip {
+    right: 0.35rem;
+    bottom: calc(100dvh - var(--scene) + 0.4rem);
+    translate: none;
+  }
+
+  .order {
+    top: 4.3rem;
+    right: 0.35rem;
+    left: 0.35rem;
+    max-width: none;
+    padding: 0.2rem 0.8rem 0.35rem;
+    font-size: 1.25rem;
+    line-height: 1.3;
+  }
+
+  .order strong {
+    font-size: 1.6rem;
+  }
+}
+
+/* A short scene has no room over the gauge: it goes on the floor. */
+@media (orientation: portrait) and (max-height: 759px) {
+  .order {
+    top: auto;
+    bottom: calc(100dvh - var(--scene) + 0.3rem);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 0.05rem 0.5rem 0.2rem;
+    font-size: 1.05rem;
+  }
+
+  .order strong {
+    font-size: 1.2rem;
+  }
+
+  .order [data-round='false'] {
+    display: none;
+  }
+
+  /* Instead of the name of the chapter. */
+  .skip {
+    top: calc(var(--scene) + 6px + 0.4rem);
+    right: auto;
+    bottom: auto;
+    left: 0.75rem;
+  }
+
+  .play:has(.skip) .hud-chapter {
+    visibility: hidden;
+  }
+}
+
+@media (orientation: portrait) and (max-width: 340px) {
+  .sign-text {
+    font-size: 1.05rem;
+    line-height: 1.25;
+  }
+
+  .sign-where,
+  .sign-left {
+    font-size: 0.9375rem;
+    line-height: 1.2;
+  }
+
+  .order {
+    font-size: 1rem;
+    line-height: 1.2;
+  }
+
+  .order kbd {
+    line-height: 1.15;
+  }
+}

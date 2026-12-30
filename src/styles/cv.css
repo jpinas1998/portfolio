@@ -1,0 +1,349 @@
+.cv {
+  min-height: 100dvh;
+  padding: 0 clamp(0.75rem, 4vw, 3rem) 3rem;
+}
+
+.cv-bar {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  display: flex;
+  gap: 0.6rem;
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 0.75rem 0;
+  background: var(--rubber);
+}
+
+.cv-print {
+  margin-left: auto;
+}
+
+.cv :is(.cv-bar) :focus-visible {
+  outline-color: var(--amber);
+  box-shadow: none;
+}
+
+.cv-sheet {
+  display: grid;
+  gap: 3.5rem;
+  max-width: 68rem;
+  margin: 0.5rem auto 0;
+  padding: clamp(1.25rem, 5vw, 4rem);
+  color: var(--ink);
+  background: var(--slate);
+  box-shadow:
+    0 -8px var(--steel),
+    0 8px var(--steel-dark),
+    -8px 0 var(--steel),
+    8px 0 var(--steel);
+}
+
+.cv-head {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.cv-head h1 {
+  font-size: clamp(2.2rem, 7vw, 4rem);
+  line-height: 1;
+}
+
+.cv-title {
+  color: var(--ink-soft);
+  font-size: 1.35rem;
+  line-height: 1.3;
+}
+
+.cv-intro {
+  max-width: 62ch;
+  font-size: 1.15rem;
+}
+
+.cv-head address {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.5rem;
+  font-style: normal;
+}
+
+.cv-head address > * {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.cv h2 {
+  margin-bottom: 1.25rem;
+  font-size: 2rem;
+}
+
+.cv-toolbox p {
+  max-width: 62ch;
+  margin: 1rem 0 1.25rem;
+}
+
+.cv-toolbox dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
+  gap: 1.25rem 2rem;
+}
+
+.cv-toolbox dt {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.4rem;
+  font: 600 1.2rem var(--display);
+}
+
+.cv-chapter {
+  display: grid;
+  grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
+  gap: 1rem 3rem;
+  padding: 2rem 0;
+  border-top: 4px solid var(--ink);
+  scroll-margin-top: 5rem;
+}
+
+.cv-chapter > header {
+  display: grid;
+  align-content: start;
+  gap: 0.25rem;
+}
+
+.cv-chapter h3 {
+  font-size: 1.7rem;
+}
+
+.cv-role {
+  font-weight: 700;
+}
+
+.cv-period {
+  color: var(--ink-soft);
+}
+
+.cv-chapter > header .cv-summary {
+  margin-top: 0.5rem;
+}
+
+.cv-chapter > header a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.cv-stations {
+  display: grid;
+  gap: 2rem;
+}
+
+.cv-station {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.cv-station h4 {
+  font-size: 1.3rem;
+}
+
+.cv-org {
+  font-weight: 700;
+}
+
+.cv-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  color: var(--ink-soft);
+}
+
+.cv-details {
+  max-width: 68ch;
+  padding-left: 1.1rem;
+  list-style: square;
+}
+
+.cv-details li::marker {
+  color: var(--steel-dark);
+}
+
+.cv-languages ul {
+  display: grid;
+  gap: 0.25rem;
+}
+
+@media (max-width: 760px) {
+  .cv-chapter {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cv-bar .button {
+    padding: 0.35rem 0.7rem;
+  }
+}
+
+/* On paper: black on white, no buttons, and no project split between two pages. */
+.cv-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+}
+
+/* A link says nothing on paper: its address does. */
+.print-only {
+  display: none;
+}
+
+@media print {
+  .print-only {
+    display: inline;
+  }
+
+  @page {
+    margin: 13mm 14mm;
+    size: A4;
+  }
+
+  :root {
+    --slate: #fff;
+    --ink: #000;
+    --ink-soft: #333;
+    background: #fff;
+    font-size: 9.6pt;
+    line-height: 1.32;
+  }
+
+  .screen-only {
+    display: none !important;
+  }
+
+  .cv,
+  .cv-sheet {
+    display: block;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .cv-sheet > * + * {
+    margin-top: 5mm;
+  }
+
+  .cv-head {
+    gap: 1mm;
+  }
+
+  .cv-head h1 {
+    font-size: 22pt;
+  }
+
+  .cv-title,
+  .cv-intro {
+    font-size: 1.1em;
+  }
+
+  .cv-head address > * {
+    min-height: 0;
+  }
+
+  .cv h2 {
+    margin-bottom: 2mm;
+    font-size: 15pt;
+    break-after: avoid;
+  }
+
+  .cv-toolbox .barbell,
+  .cv-toolbox p {
+    display: none;
+  }
+
+  .cv-toolbox dl {
+    display: block;
+  }
+
+  .cv-toolbox dl > div {
+    display: grid;
+    grid-template-columns: 44mm 1fr;
+    align-items: baseline;
+  }
+
+  .cv-toolbox dt {
+    margin: 0;
+    font-size: 1.05em;
+  }
+
+  /* So small, and on paper, the letters made of pixels are hard to tell apart. */
+  .cv-toolbox dt,
+  .cv-chapter h3,
+  .cv-station h4 {
+    font-family: var(--text);
+    font-weight: 700;
+  }
+
+  .disc {
+    display: none;
+  }
+
+  /* Not a grid: Chrome would leave the heading of a section alone at the foot of a page. */
+  .cv-chapter {
+    display: flow-root;
+    padding: 3mm 0;
+    border-top: 0.4mm solid #000;
+  }
+
+  .cv-chapter > header {
+    float: left;
+    width: 44mm;
+  }
+
+  .cv-stations {
+    margin-left: 50mm;
+  }
+
+  .cv-chapter h3 {
+    font-size: 12.5pt;
+  }
+
+  .cv-stations {
+    display: block;
+  }
+
+  .cv-station {
+    display: block;
+    break-inside: avoid;
+  }
+
+  .cv-station + .cv-station {
+    margin-top: 3mm;
+  }
+
+  .cv-station h4 {
+    font-size: 11pt;
+  }
+
+  .wins li {
+    background: none;
+  }
+
+  .skills li::before {
+    display: none;
+  }
+
+  .skills li + li::before {
+    display: none;
+  }
+
+  .skills {
+    gap: 0 0.8em;
+    color: #333;
+  }
+
+  .cv a {
+    text-decoration: none;
+  }
+}

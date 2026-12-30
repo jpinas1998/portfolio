@@ -1,0 +1,21 @@
+/** Colours shared by the drawings of the projects. */
+export const wood = '#c85';
+export const woodLight = '#ec8';
+export const woodDark = '#853';
+export const steel = '#abb';
+export const steelDark = '#566';
+export const night = '#223';
+export const navy = '#247';
+export const blue = '#38e';
+export const blueDark = '#249';
+export const sky = '#6be';
+export const skyPale = '#cef';
+export const lime = '#3b7';
+export const green = '#285';
+export const amber = '#fa0';
+export const gold = '#c80';
+export const orange = '#e73';
+export const red = '#d33';
+export const redLight = '#e77';
+export const paper = '#eed';
+export const white = '#fff';

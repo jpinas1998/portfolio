@@ -1,0 +1,348 @@
+/* Everything about a project, once it has been won. Whoever won it stays in sight, celebrating beside it. */
+.card {
+  position: absolute;
+  top: 6.6rem;
+  right: calc(var(--edge-right) + 1.2rem);
+  left: max(29vw, calc(100% - 58rem));
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100% - 8rem);
+  color: var(--ink);
+  background: var(--slate);
+  box-shadow:
+    0 -6px #17704a,
+    0 6px var(--steel-dark),
+    -6px 0 var(--steel),
+    6px 0 var(--steel);
+  transition:
+    transform 0.35s ease-in,
+    opacity 0.25s ease-in;
+  animation: card-in 0.4s cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateX(20%) scale(0.7);
+  }
+}
+
+.card[data-phase='leave'] {
+  opacity: 0;
+  transform: translateX(-40vw) scale(0.9);
+  pointer-events: none;
+}
+
+/* What was done to win it. */
+.card-done {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.7rem;
+  padding: 0.35rem 1.5rem 0.45rem;
+  color: #fff;
+  background: #17704a;
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+
+.card-done[data-skipped='true'] {
+  background: var(--rubber-light);
+}
+
+.card-done strong {
+  font: 600 1.5rem/1.2 var(--display);
+}
+
+/* What was earned goes beside it, not over it. */
+@media (min-width: 760px) and (min-height: 521px) {
+  .card ~ .toasts {
+    max-width: calc(max(29vw, 100% - 58rem) - var(--edge-left) - 2rem);
+  }
+}
+
+/* A finger can move it, if it does not fit. */
+.card-body {
+  flex: 0 1 auto;
+  display: grid;
+  gap: 0.7rem;
+  min-height: 0;
+  padding: 0.9rem 1.5rem 1rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+
+.card h2 {
+  font-size: clamp(1.9rem, 3.2vw, 2.7rem);
+  line-height: 1.05;
+}
+
+.card-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.4rem;
+  margin-top: -0.4rem;
+  color: var(--ink-soft);
+  font-size: 1.125rem;
+  line-height: 1.35;
+}
+
+.card-text {
+  font-size: clamp(1.35rem, 2vw, 1.65rem);
+  line-height: 1.3;
+}
+
+/* The figures, as they are painted on the wall of a box. */
+.card-wins {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.6rem;
+}
+
+.card-wins li {
+  padding: 0.15rem 0.8rem 0.25rem;
+  background: var(--amber);
+  font: 600 1.35rem/1.3 var(--display);
+}
+
+.card-details {
+  display: grid;
+  gap: 0.3rem;
+  max-width: 62ch;
+  font-size: 1.125rem;
+  line-height: 1.35;
+}
+
+.card-details li {
+  position: relative;
+  padding-left: 1.2rem;
+}
+
+.card-details li::before {
+  position: absolute;
+  top: 0.45em;
+  left: 0;
+  width: 0.5rem;
+  height: 0.5rem;
+  background: #17704a;
+  content: '';
+}
+
+.card-stack {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 1rem;
+}
+
+.card-stack h3 {
+  font-size: 1.125rem;
+}
+
+.card-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: end;
+  gap: 0.6rem;
+  padding: 0 1.5rem 1.1rem;
+}
+
+.card-buttons .hud-button {
+  padding-inline: 1.2rem;
+  font-size: 1.25rem;
+}
+
+.card-buttons .card-next {
+  color: var(--ink);
+  background: var(--amber);
+}
+
+.card-buttons .card-next:hover:not(:disabled) {
+  background: #ffc23d;
+}
+
+.card-next kbd {
+  color: inherit;
+  background: none;
+  box-shadow: none;
+  font: 800 1.1em/1 var(--text);
+}
+
+/* With no height to spare, what goes on is at the top, beside what was done. */
+@media (max-height: 520px) and (orientation: landscape), (orientation: portrait) and (max-height: 759px) {
+  .card .card-done {
+    flex-wrap: nowrap;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.1rem 8rem 0.1rem 0.9rem;
+    font-size: 1rem;
+    line-height: 1.15;
+  }
+
+  .card .card-done strong {
+    font-size: 1.2rem;
+  }
+
+  /* In so little room, how far the best time is says more than the name of the movement. */
+  .card .card-done:has(.gap) span:not(.gap) {
+    display: none;
+  }
+
+  .card .card-buttons {
+    position: absolute;
+    top: 0;
+    right: 0;
+    flex-flow: row-reverse nowrap;
+    gap: 0;
+    padding: 0;
+  }
+
+  .card .card-buttons .hud-button {
+    padding-inline: 0.8rem;
+    font-size: 1.0625rem;
+  }
+
+  /* The result has it too. */
+  .card[data-phase='over'] .card-done span,
+  .card .card-again {
+    display: none;
+  }
+}
+
+/* While there is something to read, only the way on does anything: the other hand leaves its place to the achievements. */
+@media (orientation: portrait), (max-height: 520px) {
+  .play:has(.card) :is(.pad-side:last-child, .hud-chapter) {
+    visibility: hidden;
+  }
+}
+
+@media (orientation: portrait) {
+  .play:has(.card) .hud-buttons {
+    visibility: hidden;
+  }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .card {
+    top: 3.9rem;
+    right: var(--edge-right);
+    left: 29vw;
+    max-height: calc(100% - 4.5rem);
+  }
+
+  .card-body {
+    gap: 0.35rem;
+    padding: 0.5rem 0.9rem 0.6rem;
+  }
+
+  .card h2 {
+    font-size: 1.5rem;
+  }
+
+  .card-facts {
+    gap: 0 1rem;
+    margin-top: -0.2rem;
+  }
+
+  .card-facts,
+  .card-details,
+  .card-stack,
+  .card-stack h3 {
+    font-size: 0.9375rem;
+    line-height: 1.28;
+  }
+
+  .card-text {
+    font-size: 1.15rem;
+    line-height: 1.25;
+  }
+
+  .card-wins li {
+    padding: 0 0.6rem 0.1rem;
+    font-size: 1.05rem;
+  }
+}
+
+/* Upright it grows from the buttons to the top, as much as it needs. */
+@media (orientation: portrait) {
+  .card {
+    position: fixed;
+    top: auto;
+    right: calc(0.35rem + 6px);
+    bottom: calc(max(0.75rem, env(safe-area-inset-bottom)) + var(--key) + 1rem);
+    left: calc(0.35rem + 6px);
+    max-height: calc(100dvh - var(--key) - 6.6rem);
+  }
+
+  .card-done {
+    padding-inline: 0.9rem;
+    font-size: 1.125rem;
+  }
+
+  .card-done strong {
+    font-size: 1.3rem;
+  }
+
+  .card-body {
+    gap: 0.5rem;
+    padding: 0.7rem 0.9rem;
+  }
+
+  .card h2 {
+    font-size: clamp(1.4rem, 7vw, 1.9rem);
+  }
+
+  .card-facts {
+    margin-top: -0.2rem;
+  }
+
+  .card-facts,
+  .card-details,
+  .card-stack,
+  .card-stack h3 {
+    font-size: 1rem;
+    line-height: 1.3;
+  }
+
+  .card-text {
+    font-size: clamp(1.1rem, 5vw, 1.3rem);
+  }
+
+  .card-wins li {
+    font-size: 1.125rem;
+  }
+
+  .card-buttons {
+    padding: 0 0.9rem 0.8rem;
+  }
+
+  .card-buttons .hud-button {
+    padding-inline: 0.9rem;
+    font-size: 1.125rem;
+  }
+}
+
+@media (orientation: portrait) and (max-width: 340px) {
+  .card .card-done {
+    padding-right: 6.2rem;
+  }
+
+  .card .card-done span:not(.gap),
+  .card .card-next kbd {
+    display: none;
+  }
+
+  .card-facts,
+  .card-details,
+  .card-stack,
+  .card-stack h3 {
+    font-size: 0.9375rem;
+    line-height: 1.25;
+  }
+
+  .card-body {
+    gap: 0.3rem;
+    padding-block: 0.4rem;
+  }
+}

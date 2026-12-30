@@ -1,0 +1,134 @@
+.panel {
+  width: min(46rem, calc(100vw - 3rem));
+  max-height: calc(100dvh - 3rem);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.panel::backdrop {
+  background: rgb(10 18 16 / 62%);
+}
+
+.panel-body {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem 1.75rem 1.75rem;
+}
+
+.panel-head {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 -1.75rem;
+  padding: 0.75rem 1.75rem;
+  border-bottom: 2px solid var(--line);
+  background: var(--slate);
+}
+
+.panel-head h2 {
+  font-size: clamp(1.4rem, 5vw, 2rem);
+}
+
+.panel-head .button {
+  flex: 0 1 auto;
+}
+
+.panel h3 {
+  margin-top: 0.5rem;
+  font-size: 1.2rem;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  color: var(--ink-soft);
+}
+
+.facts li:first-child {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.lead {
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+
+.details {
+  display: grid;
+  gap: 0.6rem;
+  max-width: 68ch;
+}
+
+.details li {
+  padding-left: 1.1rem;
+  background: linear-gradient(var(--amber), var(--amber)) 0 0.55em / 0.5rem 0.5rem no-repeat;
+}
+
+.station-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  padding-top: 1rem;
+  border-top: 2px solid var(--line);
+}
+
+.station-nav [aria-current='true'] {
+  color: var(--slate);
+  background: var(--ink);
+  box-shadow: none;
+}
+
+kbd {
+  min-width: 1.9rem;
+  padding: 0.1rem 0.45rem;
+  background: #dbe5df;
+  box-shadow: inset 0 -2px #b9c8c0;
+  font: 500 1rem/1.6 var(--display);
+  text-align: center;
+}
+
+/* On a phone the board comes up from the bottom. */
+@media (max-width: 640px) {
+  .panel {
+    --frame: 0px;
+    width: 100%;
+    max-width: none;
+    max-height: calc(100dvh - 2rem);
+    margin: auto 0 0;
+    border-top: 6px solid var(--steel);
+  }
+
+  .panel-body {
+    padding: 0 1.1rem max(1.25rem, env(safe-area-inset-bottom));
+  }
+
+  .panel-head {
+    margin: 0 -1.1rem;
+    padding: 0.6rem 1.1rem;
+  }
+}
+
+/* A phone lying down has no height to spare. */
+@media (orientation: landscape) and (max-height: 520px) {
+  .panel {
+    max-height: calc(100dvh - 1.5rem);
+  }
+
+  .panel-body {
+    padding-top: 0;
+  }
+
+  .panel-head {
+    padding-block: 0.4rem;
+  }
+}

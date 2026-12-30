@@ -1,0 +1,306 @@
+/* The digits of the pixel typeface are easy to mix up (5 and 8, 2 and 8), and here they are kilos and seconds. */
+@font-face {
+  font-family: Numbers;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+30-39;
+}
+
+:root {
+  --rubber: #14201d;
+  --rubber-light: #22332f;
+  --slate: #f2f6f1;
+  --ink: #17302a;
+  --ink-soft: #47605a;
+  --amber: #ffb000;
+  --amber-dark: #a86a00;
+  --led: #ff4b3e;
+  --steel: #b4c1bc;
+  --steel-dark: #7c8d87;
+  --line: #cfdad4;
+  --display: Numbers, 'Pixelify Sans Variable', 'Trebuchet MS', sans-serif;
+  --text: 'Atkinson Hyperlegible Next Variable', 'Segoe UI', system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--rubber);
+  font: 1.0625rem/1.5 var(--text);
+  -webkit-text-size-adjust: 100%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  /* The "fi" of the pixel typeface reads as an "A". Every `font` would bring it back. */
+  font-variant-ligatures: no-common-ligatures !important;
+}
+
+body,
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+legend {
+  font-family: var(--display);
+  font-weight: 600;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+a,
+.link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover,
+.link:hover {
+  text-decoration-thickness: 3px;
+}
+
+.link {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--slate);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The whiteboard of the box, with its aluminium frame. The four shadows leave the corners notched, pixel style. */
+.board {
+  --frame: 6px;
+  color: var(--ink);
+  background: var(--slate);
+  box-shadow:
+    0 calc(var(--frame) * -1) var(--steel),
+    0 var(--frame) var(--steel-dark),
+    calc(var(--frame) * -1) 0 var(--steel),
+    var(--frame) 0 var(--steel);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.35rem 1rem;
+  border: 0;
+  background: #dbe5df;
+  box-shadow: inset 0 -3px #b9c8c0;
+  font-family: var(--display);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.15;
+  text-align: center;
+  text-decoration: none;
+}
+
+.button:hover:not(:disabled) {
+  background: #cddad3;
+}
+
+.button:active:not(:disabled) {
+  box-shadow: inset 0 3px #b9c8c0;
+}
+
+.button-main {
+  background: var(--amber);
+  box-shadow: inset 0 -3px var(--amber-dark);
+}
+
+.button-main:hover:not(:disabled) {
+  background: #ffc23d;
+}
+
+.button-main:active:not(:disabled) {
+  box-shadow: inset 0 3px var(--amber-dark);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+}
+
+.flag {
+  width: 1.7em;
+  height: 0.85em;
+  vertical-align: -0.02em;
+  shape-rendering: crispEdges;
+}
+
+.wins {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+}
+
+/* A stroke of marker under what is worth remembering. */
+.wins li {
+  background: linear-gradient(transparent 62%, rgb(255 176 0 / 55%) 62% 94%, transparent 94%);
+  font-weight: 700;
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+
+.skills li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.skills li::before {
+  width: 0.8rem;
+  height: 0.8rem;
+  border: 3px solid var(--fill);
+  border-radius: 50%;
+  outline: 1px solid var(--edge);
+  background: var(--slate);
+  content: '';
+}
+
+.disc {
+  display: inline-grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 2px solid var(--edge);
+  border-radius: 50%;
+  color: var(--ink);
+  background: var(--fill);
+  font: 600 1rem/1 var(--display);
+}
+
+.barbell {
+  display: flex;
+  align-items: center;
+  height: 5rem;
+  background: linear-gradient(var(--steel-dark), var(--steel-dark)) center / 100% 5px no-repeat;
+}
+
+.barbell-side {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 2px;
+  height: 100%;
+  min-width: 0;
+}
+
+.barbell-side:first-child {
+  flex-direction: row-reverse;
+}
+
+.barbell-side i {
+  flex: 0 1 0.8rem;
+  height: calc(var(--size) * 100%);
+  border: 1px solid var(--edge);
+  background: var(--fill);
+}
+
+.barbell-weight {
+  padding: 0 0.75rem;
+  background: var(--slate);
+  font: 600 1.6rem/1 var(--display);
+  white-space: nowrap;
+}
+
+.loading {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--slate);
+  font: 500 1.4rem var(--display);
+}
+
+.missing {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: 1.5rem;
+}
+
+.missing .board {
+  display: grid;
+  gap: 1rem;
+  max-width: 34rem;
+  padding: 2rem;
+}
+
+.missing h1 {
+  font-size: 2rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

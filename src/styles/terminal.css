@@ -1,0 +1,71 @@
+/* Its columns are made of spaces. */
+.panel.terminal {
+  --code: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --slate: #14201d;
+  --ink: #d8efe4;
+  --ink-soft: #9dbcb0;
+  --line: #2c403a;
+  width: min(52rem, calc(100vw - 3rem));
+}
+
+.terminal .button {
+  color: #17302a;
+}
+
+.terminal :focus-visible {
+  outline-color: var(--amber);
+}
+
+.terminal .panel-body {
+  grid-template: auto 1fr auto / minmax(0, 1fr);
+}
+
+.terminal-log {
+  height: min(26rem, 46dvh);
+  overflow: auto;
+}
+
+.terminal pre {
+  margin: 0 0 0.75rem;
+  font: 0.9375rem/1.5 var(--code);
+  white-space: pre-wrap;
+}
+
+.terminal-command {
+  font-family: var(--code);
+  color: var(--amber);
+}
+
+.terminal form {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.terminal input {
+  flex: 1;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0 0.6rem;
+  border: 2px solid var(--ink-soft);
+  color: var(--ink);
+  background: transparent;
+  font-family: var(--code);
+}
+
+@media (max-width: 640px) {
+  .panel.terminal {
+    width: 100%;
+  }
+
+  .terminal pre {
+    font-size: 0.875rem;
+  }
+}
+
+/* Lying down, what is written keeps to the space that the title and the line to type leave. */
+@media (orientation: landscape) and (max-height: 520px) {
+  .terminal-log {
+    height: calc(100dvh - 12.5rem);
+  }
+}

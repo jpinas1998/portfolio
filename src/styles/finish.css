@@ -1,0 +1,79 @@
+.finish-level {
+  font-size: 1.15rem;
+}
+
+.finish-level strong {
+  display: inline-block;
+  margin-right: 0.6rem;
+  color: var(--ink);
+  font: 700 clamp(2.4rem, 9vw, 3.6rem)/1 var(--display);
+  vertical-align: -0.12em;
+}
+
+.finish-note {
+  color: var(--ink-soft);
+}
+
+.finish-figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+  gap: 0.75rem 1.25rem;
+}
+
+.finish-figures dt {
+  color: var(--ink-soft);
+}
+
+.finish-figures dd {
+  font: 600 1.5rem/1.1 var(--display);
+}
+
+.finish-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+}
+
+.finish-links > * {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.finish-unread {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.finish-race strong {
+  font: 600 1.25rem/1.2 var(--display);
+}
+
+.gap {
+  font-weight: 700;
+}
+
+.finish-race .gap[data-ahead='true'] {
+  color: #17704a;
+}
+
+.finish-race .gap[data-ahead='false'] {
+  color: #b3261b;
+}
+
+/* The place is kept while it is being drawn: nothing below jumps. */
+.finish-picture {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.finish-picture > :not(figcaption) {
+  display: block;
+  width: 100%;
+  max-width: 34rem;
+  height: auto;
+  aspect-ratio: 1200 / 630;
+  background: var(--line);
+}
