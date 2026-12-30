@@ -133,14 +133,15 @@ export async function saveProgress(page: Page, data: Record<string, unknown>): P
   }, { version: 3, ...data });
 }
 
-/** The circuit as it is today, with every stop done but those. */
-export async function saveAllBut(page: Page, left: (key: string, index: number, count: number) => boolean): Promise<Snapshot['stops']> {
+/** The circuit as it is today, with every stop done but those. `read`: and read too. */
+export async function saveAllBut(page: Page, left: (key: string, index: number, count: number) => boolean, { read = false } = {}): Promise<Snapshot['stops']> {
   await play(page);
   const { stops } = await snapshot(page);
   const run = { result: 'done', time: 4, reps: 20, noReps: 1 };
-  await saveProgress(page, {
-    stops: Object.fromEntries(stops.filter(({ key }, index) => !left(key, index, stops.length)).map(({ key }) => [key, run])),
-  });
+  const done = stops.map(({ key }) => key).filter((key, index) => !left(key, index, stops.length));
+  const texts: Record<string, string[]> = {};
+  if (read) for (const [chapter, station] of done.map((key) => key.split('/'))) (texts[chapter] ??= []).push(station);
+  await saveProgress(page, { stops: Object.fromEntries(done.map((key) => [key, run])), read: texts });
   return stops;
 }
 

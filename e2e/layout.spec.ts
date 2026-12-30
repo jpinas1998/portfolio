@@ -62,7 +62,7 @@ for (const { width, height, touch } of SIZES) {
 
     for (const lang of ['', '/es']) {
       test(`the boss is seen in its four rounds, and nothing covers what counts, in ${lang || 'English'} (0007, CA-11)`, async ({ page }) => {
-        const stops = await saveAllBut(page, (_, index, count) => index === count - 1);
+        const stops = await saveAllBut(page, (_, index, count) => index === count - 1, { read: true });
         await play(page, `${lang}/play`);
         await arrive(page);
         const found: string[] = [];
@@ -85,6 +85,10 @@ for (const { width, height, touch } of SIZES) {
           expect(done).toBeLessThan(reps);
           await train(page, reps);
         }
+        // The last one of all earns several achievements at once, and they fit too.
+        await expect(page.locator('.toasts li').nth(3)).toBeAttached();
+        await page.waitForTimeout(900);
+        found.push(...(await clashes(page, 'the achievements')));
         expect(found).toEqual([]);
         expect(stops.at(-1)?.exercise).toBe('boss');
       });

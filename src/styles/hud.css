@@ -230,6 +230,18 @@
   font: 600 1.15rem/1.2 var(--display);
 }
 
+/* A perfect circuit earns many at once: they pile up from the bottom, and their names are enough. */
+@media (orientation: landscape) and (min-height: 521px) {
+  .toasts:has(li:nth-child(3)) {
+    bottom: 0.6rem;
+    translate: none;
+  }
+
+  .toasts:has(li:nth-child(3)) span {
+    display: none;
+  }
+}
+
 @keyframes arrive {
   from {
     transform: translateY(4rem);
